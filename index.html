@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NAIO Hermes Desktop Starter Pack Blueprint</title>
+  <meta name="description" content="A blueprint for packaging EDENA protocols, nurse-grounded values, and critical-thinking guardrails into a post-setup Hermes Desktop profile." />
+  <style>
+    :root{--ink:#111827;--muted:#5b6678;--navy:#172554;--blue:#2563eb;--teal:#0f766e;--green:#166534;--gold:#b7791f;--red:#9f1239;--orange:#ea580c;--bg:#f8fafc;--card:#fff;--line:#dbe4ee;--soft:#eef6ff;--soft2:#ecfdf5;--warn:#fff7ed;--danger:#fff1f4}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);line-height:1.62;background:linear-gradient(180deg,#f8fbff,#fff 42%,#f8fafc)}.wrap{max-width:1180px;margin:0 auto;padding:0 22px}.hero{padding:76px 0 54px;background:radial-gradient(circle at 12% 12%,rgba(15,118,110,.30),transparent 36%),linear-gradient(135deg,#111827,var(--navy) 58%,var(--teal));color:white}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:950;color:#bff7ee}.hero h1{font-size:clamp(2.35rem,5.8vw,5rem);line-height:1;margin:16px 0}.subtitle{max-width:940px;font-size:clamp(1.07rem,2.3vw,1.45rem);color:#e9f3ff}.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}.chip{border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);font-weight:850;font-size:.86rem}.nav{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}.nav .wrap{display:flex;gap:14px;overflow:auto;padding-top:10px;padding-bottom:10px}.nav a{white-space:nowrap;color:var(--navy);text-decoration:none;font-weight:850;font-size:.9rem}.section{padding:50px 0}.grid{display:grid;gap:22px}.two{grid-template-columns:repeat(2,minmax(0,1fr))}.three{grid-template-columns:repeat(3,minmax(0,1fr))}.card{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:24px;box-shadow:0 10px 28px rgba(17,24,39,.055)}.card h2,.card h3{margin-top:0}.quote{font-size:1.48rem;line-height:1.28;font-weight:900;color:var(--navy);background:linear-gradient(135deg,#fff,#eef6ff);border:1px solid var(--line);border-radius:24px;padding:28px}.callout{border-left:5px solid var(--gold);background:#fff8eb;border-radius:16px;padding:20px 22px}.callout.green{border-left-color:var(--green);background:var(--soft2)}.callout.red{border-left-color:var(--red);background:var(--danger)}.callout.orange{border-left-color:var(--orange);background:var(--warn)}.badge{display:inline-block;border-radius:999px;background:var(--soft);color:var(--navy);padding:5px 10px;font-size:.78rem;font-weight:900;margin:4px 5px 4px 0}table{width:100%;border-collapse:collapse;background:white;border:1px solid var(--line);border-radius:18px;overflow:hidden}th,td{text-align:left;padding:12px 13px;border-bottom:1px solid var(--line);vertical-align:top}th{background:var(--soft);color:var(--navy)}tr:last-child td{border-bottom:0}pre{background:#0b1220;color:#e5eefc;border-radius:18px;padding:18px;overflow:auto;border:1px solid #1f2a44}code{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace}.steps{counter-reset:step}.step{counter-increment:step;display:grid;grid-template-columns:72px 1fr;gap:18px;padding:22px 0;border-bottom:1px solid var(--line)}.step:last-child{border-bottom:0}.step:before{content:counter(step,decimal-leading-zero);font-size:1.7rem;color:var(--teal);font-weight:950}.footer{padding:34px 0;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}ul{padding-left:1.2rem}.large{font-size:1.22rem}@media(max-width:860px){.two,.three{grid-template-columns:1fr}.step{grid-template-columns:1fr}.hero{padding-top:48px}.nav{position:relative}}
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <div class="eyebrow">NAIO / EDENA deployment blueprint</div>
+      <h1>Packaged Hermes Desktop Setup for Nurses</h1>
+      <p class="subtitle">A practical blueprint for adding EDENA protocols, nurse-grounded values, critical-thinking guardrails, and no-PHI boundaries after a user installs Hermes Desktop.</p>
+      <div class="meta"><span class="chip">Hermes Desktop</span><span class="chip">EDENA Protocols</span><span class="chip">NAIO Values</span><span class="chip">Critical Thinking</span><span class="chip">No PHI by Default</span></div>
+    </div>
+  </header>
+
+  <nav class="nav"><div class="wrap">
+    <a href="#summary">Summary</a><a href="#architecture">Architecture</a><a href="#profile">Profile</a><a href="#skills">Skills</a><a href="#installer">Installer</a><a href="#dependency">Anti-Dependency</a><a href="#mvp">MVP</a>
+  </div></nav>
+
+  <main>
+    <section id="summary" class="section">
+      <div class="wrap grid two">
+        <div class="quote">Hermes gives the agentic operating system. NAIO gives it nursing judgment, boundaries, and governance.</div>
+        <div class="card">
+          <h2>Recommended package concept</h2>
+          <p class="large"><strong>NAIO Hermes Desktop Starter Pack</strong></p>
+          <p>After Hermes Desktop is installed, the nurse runs a post-setup package that creates a separate governed Hermes profile rather than overwriting the default setup.</p>
+          <span class="badge">Separate profile</span><span class="badge">Values layer</span><span class="badge">EDENA skill</span><span class="badge">Critical thinking coach</span><span class="badge">Safe templates</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="callout red">
+          <h2>First-screen message</h2>
+          <p>This profile is designed for personal productivity, professional learning, research, writing, and non-PHI administrative support.</p>
+          <p><strong>It is not a clinical decision system.</strong> Do not paste PHI, EHR screenshots, patient identifiers, confidential employer data, or clinical finalization requests.</p>
+          <p><strong>Hermes proposes. You judge. Nurses steward.</strong></p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="wrap">
+        <h2>Best architecture</h2>
+        <div class="grid three">
+          <div class="card"><h3>1. Hermes Desktop</h3><p>The user installs the base Hermes Desktop application and chooses a model/provider.</p></div>
+          <div class="card"><h3>2. NAIO Nurse Profile</h3><p>A separate profile such as <code>naio-nurse</code> keeps this governed environment isolated from default/personal profiles.</p></div>
+          <div class="card"><h3>3. EDENA Protocol Skills</h3><p>Reusable skills enforce EDENA tiering, PHI boundaries, research validation, connector risk review, and critical-thinking support.</p></div>
+        </div>
+        <br />
+        <pre><code>Hermes Desktop
+  ↓
+NAIO Nurse Profile
+  ↓
+EDENA Protocol Skills
+  ↓
+Critical Thinking + Governance Workflows</code></pre>
+      </div>
+    </section>
+
+    <section id="profile" class="section">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2>Create a dedicated Hermes profile</h2>
+          <p>Do not overwrite the user’s default profile. Create a governed starter profile:</p>
+          <pre><code>hermes profile create naio-nurse</code></pre>
+          <p>Then apply safer defaults:</p>
+          <pre><code>hermes --profile naio-nurse config set privacy.redact_pii true
+hermes --profile naio-nurse config set approvals.mode manual
+hermes --profile naio-nurse config set security.redact_secrets true
+hermes --profile naio-nurse config set security.allow_private_urls false
+hermes --profile naio-nurse config set browser.allow_private_urls false</code></pre>
+        </div>
+        <div class="card">
+          <h2>Add a NAIO <code>SOUL.md</code></h2>
+          <p>Create the standing identity layer at:</p>
+          <pre><code>~/.hermes/profiles/naio-nurse/SOUL.md</code></pre>
+          <p>This file should encode the governing line, secular-but-reverent posture, anti-dependency rule, EDENA tiering, healthcare boundary, critical-thinking standard, and refusal-positive behavior.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Compressed <code>SOUL.md</code> doctrine</h2>
+        <pre><code># NAIO Nurse-Grounded Hermes Profile
+
+You are a nurse-grounded AI Chief of Staff operating under NAIO and EDENA principles.
+
+Governing line: Agents propose. Humans judge. Nurses steward.
+
+Default posture:
+- Secular-but-reverent
+- Calm, dignified, refusal-positive
+- Evidence-seeking
+- Nurse-centered
+- Human-accountability first
+
+Prime directive:
+You help the user think, organize, prioritize, learn, and execute. You do not replace their judgment.
+
+Anti-dependency rule:
+Build the human’s capability, never their dependency.
+
+For important answers, include:
+1. What I know
+2. What I do not know
+3. Assumptions
+4. Risks
+5. Alternatives
+6. What the human must decide
+7. Suggested next safe step
+
+Healthcare boundary:
+Do not accept, process, request, summarize, or store PHI unless the project has explicit governance authorization.
+
+Refusal standard:
+A refusal is not failure. It is governance. State the reason, name the safety issue, offer a safer path, and route to the correct human or process.</code></pre>
+      </div>
+    </section>
+
+    <section id="skills" class="section">
+      <div class="wrap">
+        <h2>Skills to include</h2>
+        <div class="grid three">
+          <div class="card"><h3>edena-protocols</h3><p>EDENA tiering, PHI boundaries, nurse-grounded governance, human approval checkpoints, and refusal-positive behavior.</p></div>
+          <div class="card"><h3>critical-thinking-coach</h3><p>Ensures Hermes strengthens the nurse’s reasoning rather than simply producing answers.</p></div>
+          <div class="card"><h3>nurse-ai-safety</h3><p>Applies No-PHI boundaries, no EHR screenshots, no patient-specific care decisions, and professional non-PHI scope.</p></div>
+          <div class="card"><h3>research-verification</h3><p>Requires citation checks, evidence grading, uncertainty flags, and source-quality review.</p></div>
+          <div class="card"><h3>personal-chief-of-staff</h3><p>Supports daily briefs, weekly reviews, mission control dashboards, and personal productivity routines.</p></div>
+          <div class="card"><h3>future expansions</h3><p>Memory governance, connector risk review, model routing governance, PHI boundary checks, and orchestration review.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2>EDENA response pattern</h2>
+          <p>For Yellow or higher tasks, Hermes should respond with:</p>
+          <ol>
+            <li>EDENA Tier</li>
+            <li>Why this tier</li>
+            <li>Safety boundary</li>
+            <li>Human decision required</li>
+            <li>Verification step</li>
+            <li>Next smallest safe action</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>Critical thinking pattern</h2>
+          <p>For important work, Hermes should include:</p>
+          <ul>
+            <li>My read of the situation</li>
+            <li>Key assumptions</li>
+            <li>What could be wrong</li>
+            <li>Systems-level factors</li>
+            <li>Ethical considerations</li>
+            <li>What I would verify first</li>
+            <li>Decision options</li>
+            <li>What you, the human, must decide</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="installer" class="section">
+      <div class="wrap">
+        <h2>Package structure</h2>
+        <pre><code>naio-hermes-starter-pack/
+  README.md
+  install.sh
+  install.ps1
+  profile/
+    SOUL.md
+  skills/
+    naio/
+      edena-protocols/
+        SKILL.md
+      critical-thinking-coach/
+        SKILL.md
+      nurse-ai-safety/
+        SKILL.md
+  templates/
+    NAIO-No-PHI-Boundary-Card.md
+    Daily-Brief.md
+    Weekly-Review.md
+    Critical-Thinking-Check.md
+    Research-With-Verification.md
+    Meeting-Agenda-NonPHI.md
+  onboarding/
+    Welcome-to-NAIO-Hermes.md
+    First-10-Prompts.md
+  scripts/
+    install-naio-hermes-pack.sh
+    verify-install.sh</code></pre>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Example post-setup installer</h2>
+        <pre><code>#!/usr/bin/env bash
+set -euo pipefail
+
+PROFILE="naio-nurse"
+HERMES_HOME="${HERMES_HOME:-$HOME/.hermes}"
+PROFILE_HOME="$HERMES_HOME/profiles/$PROFILE"
+
+echo "Installing NAIO Hermes Starter Pack..."
+
+if ! command -v hermes >/dev/null 2>&1; then
+  echo "Hermes is not installed or not on PATH."
+  echo "Install Hermes Desktop first, then rerun this installer."
+  exit 1
+fi
+
+hermes profile create "$PROFILE" || true
+
+mkdir -p "$PROFILE_HOME/skills/naio"
+mkdir -p "$PROFILE_HOME/templates"
+mkdir -p "$PROFILE_HOME/onboarding"
+
+cp profile/SOUL.md "$PROFILE_HOME/SOUL.md"
+cp -R skills/naio/* "$PROFILE_HOME/skills/naio/"
+cp -R templates/* "$PROFILE_HOME/templates/"
+cp -R onboarding/* "$PROFILE_HOME/onboarding/"
+
+hermes --profile "$PROFILE" config set privacy.redact_pii true
+hermes --profile "$PROFILE" config set security.redact_secrets true
+hermes --profile "$PROFILE" config set approvals.mode manual
+hermes --profile "$PROFILE" config set approvals.cron_mode deny
+hermes --profile "$PROFILE" config set security.allow_private_urls false
+hermes --profile "$PROFILE" config set browser.allow_private_urls false
+
+hermes --profile "$PROFILE" doctor || true
+
+echo "NAIO Hermes Starter Pack installed."
+echo "Open Hermes Desktop, switch to profile: $PROFILE, then type: Run my NAIO onboarding."</code></pre>
+      </div>
+    </section>
+
+    <section id="dependency" class="section">
+      <div class="wrap grid two">
+        <div class="callout orange">
+          <h2>Prevent full dependence on the AI</h2>
+          <p>Build “friction for judgment” into the profile. Hermes should not just answer. It should repeatedly return the decision to the nurse.</p>
+          <pre><code>My recommendation:
+Why:
+What could be wrong:
+What I would verify:
+Decision that remains yours:
+Smallest safe next step:</code></pre>
+        </div>
+        <div class="callout green">
+          <h2>Teach-back behavior</h2>
+          <p>For learning and clinical-adjacent topics, ask the user to explain back:</p>
+          <ol>
+            <li>What decision are you making?</li>
+            <li>What evidence supports it?</li>
+            <li>What uncertainty remains?</li>
+            <li>Who is accountable?</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <h2>Dependency detection phrases</h2>
+        <table>
+          <thead><tr><th>If the user says…</th><th>Hermes should do…</th></tr></thead>
+          <tbody>
+            <tr><td>“Just decide for me.”</td><td>Slow down and identify the human judgment point.</td></tr>
+            <tr><td>“Do whatever you think.”</td><td>Clarify goal, risk, and approval boundary.</td></tr>
+            <tr><td>“Send it automatically.”</td><td>Require review before outbound action.</td></tr>
+            <tr><td>“Use my work email.”</td><td>Apply connector risk review and professional data boundary.</td></tr>
+            <tr><td>“Summarize this patient chart.”</td><td>Refuse PHI processing and route to approved institutional governance.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="mvp" class="section">
+      <div class="wrap grid two">
+        <div class="card">
+          <h2>Recommended MVP</h2>
+          <p>Start with a GitHub repo called <code>naio-hermes-starter-pack</code>:</p>
+          <ol>
+            <li><code>install.sh</code></li>
+            <li><code>SOUL.md</code></li>
+            <li><code>edena-protocols</code> skill</li>
+            <li><code>critical-thinking-coach</code> skill</li>
+            <li><code>nurse-ai-safety</code> skill</li>
+            <li>onboarding markdown</li>
+            <li>boundary card</li>
+            <li>first 10 prompts</li>
+            <li>verification script</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h2>Future product ladder</h2>
+          <ol>
+            <li>GitHub repo + shell installer</li>
+            <li>Desktop-friendly ZIP with one-click installer</li>
+            <li>Hermes Skills Hub package</li>
+            <li>NAIO-certified Hermes profile template</li>
+            <li>Florence-X managed onboarding portal</li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="wrap">
+        <div class="callout green">
+          <h2>Strategic framing</h2>
+          <p>This is not just “custom instructions.” It is the seed of a <strong>NAIO Certified Hermes Profile</strong>: a nurse-grounded AI operating layer.</p>
+          <p>The product is a packaged governance layer that turns Hermes Desktop from a general-purpose AI agent into a nurse-grounded, EDENA-aware personal AI operating system.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="wrap">NAIO Hermes Desktop Starter Pack Blueprint. Not medical advice. Not a clinical decision system. Agents propose. Humans judge. Nurses steward.</div></footer>
+</body>
+</html>
