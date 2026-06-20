@@ -20,7 +20,7 @@
   </header>
 
   <nav class="nav"><div class="wrap">
-    <a href="#summary">Summary</a><a href="#architecture">Architecture</a><a href="#profile">Profile</a><a href="#skills">Skills</a><a href="#installer">Installer</a><a href="#dependency">Anti-Dependency</a><a href="#mvp">MVP</a>
+    <a href="#summary">Summary</a><a href="#architecture">Architecture</a><a href="#profile">Profile</a><a href="#skills">Skills</a><a href="#installer">Installer</a><a href="#dependency">Anti-Dependency</a><a href="#v017">v0.17 Update</a><a href="#mvp">MVP</a>
   </div></nav>
 
   <main>
@@ -286,6 +286,60 @@ Smallest safe next step:</code></pre>
             <tr><td>“Summarize this patient chart.”</td><td>Refuse PHI processing and route to approved institutional governance.</td></tr>
           </tbody>
         </table>
+      </div>
+    </section>
+
+    <section id="v017" class="section">
+      <div class="wrap">
+        <h2>Hermes Agent v0.17 “Reach Release” update</h2>
+        <div class="callout orange">
+          <h3>Governance meaning</h3>
+          <p>Hermes v0.17 expands the surface area of Hermes from a desktop assistant into a broader agentic operating layer: more communication channels, async subagents, stronger profile management, automation blueprints, image editing, and loop-based quality control. For NAIO, this makes the starter pack more necessary, not less.</p>
+          <p><strong>EDENA read:</strong> v0.17 increases reach, autonomy, coordination, and connector surface area. The nurse-facing package must therefore install governance defaults before users begin connecting channels or running background work.</p>
+        </div>
+        <br />
+        <table>
+          <thead><tr><th>v0.17 capability</th><th>Practical meaning</th><th>EDENA tier</th><th>NAIO package action</th></tr></thead>
+          <tbody>
+            <tr><td>iMessage via Photon Spectrum</td><td>Hermes can communicate through iMessage without a Mac relay or BlueBubbles bridge.</td><td>Orange if used for real communication workflows</td><td>Require channel boundary card: no PHI, no employer-confidential content, no patient-specific messaging.</td></tr>
+            <tr><td>Raft agent network gateway</td><td>Hermes can connect as an external agent in a wider agent network.</td><td>Orange → Red depending on autonomy</td><td>Add agent-network consent, provenance, and human-approval gates before enabling.</td></tr>
+            <tr><td>Official WhatsApp Business Cloud API</td><td>More direct business messaging surface.</td><td>Orange</td><td>Do not enable for nurse starter profile by default. Require explicit connector review.</td></tr>
+            <tr><td>Async subagents</td><td>Delegated agents can work in the background while the user continues.</td><td>Orange baseline; Red for long-running autonomous execution</td><td>Add background-agent watch rules, task scope limits, and human review checkpoints.</td></tr>
+            <tr><td>Desktop watch windows and notifications</td><td>Users can observe delegated agent work more easily.</td><td>Green/Yellow as observability support</td><td>Use as a governance advantage: teach nurses to watch, interrogate, and verify agent outputs.</td></tr>
+            <tr><td>Automation blueprints</td><td>Users can schedule workflows without understanding cron syntax.</td><td>Yellow → Red depending on tools/actions</td><td>Starter pack should include only safe reflection/briefing blueprints; block PHI, outbound, and irreversible actions.</td></tr>
+            <tr><td>Profile builder</td><td>Users can create distinct agent profiles with skills, instructions, and models.</td><td>Yellow</td><td>This strengthens the NAIO approach: ship a dedicated <code>naio-nurse</code> profile rather than modifying the default profile.</td></tr>
+            <tr><td>Skill browser overhaul</td><td>Skills are easier to discover, toggle, and manage.</td><td>Yellow</td><td>Publish EDENA protocols as visible skills: <code>edena-protocols</code>, <code>critical-thinking-coach</code>, <code>nurse-ai-safety</code>.</td></tr>
+            <tr><td>Memory tool upgrade</td><td>Memory can be managed more precisely.</td><td>Yellow</td><td>Add memory classification: personal, professional, clinical, organizational; default clinical memory to off.</td></tr>
+            <tr><td>Loop engineering quality control</td><td>Builder/judge loops can iterate until a quality threshold is reached.</td><td>Orange; Red if autonomous or clinical impact</td><td>Require loop charter: goal, stop condition, max rounds, cost/time limit, judge criteria, EDENA tier, human final review.</td></tr>
+            <tr><td>Image-to-image editing</td><td>Hermes can transform existing images.</td><td>Yellow/Orange</td><td>No EHR screenshots, patient photos, staff identifiers, badge images, or facility-sensitive images in starter profile.</td></tr>
+          </tbody>
+        </table>
+        <br />
+        <div class="grid two">
+          <div class="card">
+            <h3>Update to the starter pack</h3>
+            <p>The <code>naio-nurse</code> installer should now include a <strong>v0.17 connector gate</strong> that warns users before enabling iMessage, WhatsApp, Raft, MCPs, email, calendar, Drive, Slack, Notion, or any async/background workflow.</p>
+            <pre><code>Before enabling a connector, answer:
+1. What data can this channel expose?
+2. Could PHI or employer-confidential data appear here?
+3. Is the action read-only, draft-only, or outbound?
+4. What is the EDENA tier?
+5. Who reviews before action?</code></pre>
+          </div>
+          <div class="card">
+            <h3>Loop engineering guardrail</h3>
+            <p>Loop engineering is useful for writing, research, and content quality. It should not become invisible automation. Every loop needs a human-owned charter.</p>
+            <pre><code>Loop charter:
+Goal:
+Builder role:
+Judge role:
+Max rounds:
+Stop condition:
+Failure condition:
+Human final review:
+No-PHI confirmation:</code></pre>
+          </div>
+        </div>
       </div>
     </section>
 
